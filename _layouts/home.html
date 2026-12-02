@@ -139,7 +139,10 @@
         <article class="game-card">
           <div class="game-art dread">
             <div class="game-art-top"><span>GAME / OUT NOW</span><span class="status status-live">OUT NOW</span></div>
-            <img class="game-art-img" src="/assets/games/little-dread-feature.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Little Dread artwork: a small plush bunny facing the moonlit Moon Door in a shadowy attic">
+            <a class="game-video" href="https://www.youtube.com/watch?v=wetL7eUUVFY" data-youtube="wetL7eUUVFY" data-title="Little Dread: Story Teaser" target="_blank" rel="noopener noreferrer" aria-label="Play the Little Dread story teaser">
+              <img class="game-art-img" src="/assets/games/little-dread-feature.webp" width="1024" height="500" loading="lazy" decoding="async" alt="Little Dread artwork: a small plush bunny facing the moonlit Moon Door in a shadowy attic">
+              <span class="video-play" aria-hidden="true"><span class="video-play-icon"></span>WATCH THE TEASER</span>
+            </a>
             <span class="game-art-bottom">SNEAK · HIDE · GLOW · ESCAPE</span>
           </div>
           <div class="game-body">
@@ -188,6 +191,27 @@
   nav.querySelectorAll('a').forEach(function(a){a.addEventListener('click',close)});
   document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
   document.addEventListener('click',function(e){if(!nav.contains(e.target)&&!button.contains(e.target))close()});
+})();
+</script>
+<script>
+(function(){
+  /* Story teaser: the artwork stays a plain YouTube link until tapped, then becomes
+     a privacy-enhanced player (youtube-nocookie.com), so nothing loads from YouTube before. */
+  document.querySelectorAll('.game-video[data-youtube]').forEach(function(link){
+    link.addEventListener('click',function(e){
+      e.preventDefault();
+      var frame=document.createElement('iframe');
+      frame.className='game-video-frame';
+      frame.src='https://www.youtube-nocookie.com/embed/'+link.dataset.youtube+'?autoplay=1&rel=0&playsinline=1';
+      frame.title=link.dataset.title;
+      frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';
+      frame.allowFullscreen=true;
+      frame.referrerPolicy='strict-origin-when-cross-origin';
+      link.closest('.game-art').classList.add('playing');
+      link.replaceWith(frame);
+      frame.focus();
+    });
+  });
 })();
 </script>
 </body></html>

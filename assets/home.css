@@ -292,3 +292,15 @@ html{scroll-behavior:smooth;background:var(--lc-void)}*{box-sizing:border-box}bo
 /* Released games: a filled status chip and a Google Play button, like Sweep's. */
 .game-art .status-live{background:var(--lc-neon-cherry);border-color:var(--lc-neon-cherry);color:var(--lc-void);font-weight:700}
 .game-play{width:100%;margin-top:6px}
+/* Little Dread: the artwork plays the story teaser (YouTube, loaded only when tapped). */
+.game-video{display:block;position:relative;color:#fff}
+.game-video:hover{color:#fff}
+.game-video .game-art-img{transition:filter .2s}
+.game-video:hover .game-art-img,.game-video:focus-visible .game-art-img{filter:brightness(.82)}
+.game-video:focus-visible{outline-offset:-4px}
+.video-play{position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:8px;padding:5px 11px 5px 5px;border-radius:999px;background:#10101ecc;border:1px solid #8af0df;font:700 10px var(--lc-font-mono),monospace;letter-spacing:1px;white-space:nowrap;box-shadow:0 0 18px #8af0df40;transition:background .2s}
+.game-video:hover .video-play{background:#10101e}
+.video-play-icon{width:24px;height:24px;border-radius:50%;background:#8af0df;position:relative;flex-shrink:0}
+.video-play-icon:after{content:'';position:absolute;left:9px;top:7px;border-style:solid;border-width:5px 0 5px 8px;border-color:transparent transparent transparent #10101e}
+.game-video-frame{display:block;width:100%;aspect-ratio:16/9;border:0;background:#000}
+.game-art.playing .game-art-top{display:none}
